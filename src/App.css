@@ -1,0 +1,213 @@
+.menu-lateral {
+  width: 250px;
+  background: #176b87;
+  color: white;
+  padding: 30px 20px;
+  min-height: 100vh;
+}
+
+.menu-lateral h2 {
+  font-size: 22px;
+  margin-bottom: 8px;
+}
+
+.subtitulo-menu {
+  color: #d5eaf0;
+  font-size: 13px;
+  margin-bottom: 40px;
+}
+
+.menu-lateral nav {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.menu-lateral a {
+  color: white;
+  text-decoration: none;
+  padding: 14px;
+  border-radius: 8px;
+  transition: 0.3s;
+}
+
+.menu-lateral a:hover {
+  background: #248ba5;
+  padding-left: 20px;
+}
+body {
+  background: #f4f8fb;
+  color: #263746;
+}
+
+.menu-lateral h2,
+.menu-lateral a,
+.menu-lateral p {
+  color: white;
+}
+
+.dashboard h1,
+.dashboard h2,
+.dashboard h3,
+.dashboard p {
+  color: #263746;
+}
+
+.cabecalho h2 {
+  color: #176b87;
+}
+
+.cabecalho p {
+  color: #718096;
+}
+
+form input {
+  color: #263746;
+  background: white;
+}
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+}
+
+.layout {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+}
+
+.conteudo {
+  flex: 1;
+  padding: 30px;
+  min-width: 0;
+}
+
+.dashboard {
+  width: 100%;
+}
+
+.cartoes {
+  display: flex;
+  gap: 20px;
+  margin-top: 25px;
+}
+
+.cartao {
+  flex: 1;
+  background: white;
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+.cartoes {
+  display: flex;
+  gap: 20px;
+  margin-top: 25px;
+}
+
+.cartao {
+  flex: 1;
+  background: white;
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.cartao h3 {
+  color: #176b87;
+}
+
+.cartao h2 {
+  font-size: 28px;
+}
+.botao-adicionar {
+  background: #176b87;
+  color: white;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 6px;
+  margin-top: 20px;
+  cursor: pointer;
+}
+
+.botao-adicionar:hover {
+  background: #12566d;
+}
+
+.tabela-pacientes {
+  width: 100%;
+  margin-top: 20px;
+  border-collapse: collapse;
+  background: white;
+}
+
+.tabela-pacientes th,
+.tabela-pacientes td {
+  padding: 15px;
+  text-align: left;
+  border-bottom: 1px solid #ddd;
+}
+
+.tabela-pacientes th {
+  background: #176b87;
+  color: white;
+}
+
+.tabela-pacientes tr:hover {
+  background: #f4f8fb;
+}
+.tela-login {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #f4f8fb;
+}
+
+.caixa-login {
+  background: white;
+  width: 350px;
+  padding: 35px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.caixa-login h1 {
+  color: #176b87;
+  text-align: center;
+}
+
+.caixa-login h2 {
+  margin-top: 30px;
+}
+
+.caixa-login p {
+  color: #666;
+  text-align: center;
+}
+
+.caixa-login form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.caixa-login input {
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.caixa-login button {
+  padding: 12px;
+  background: #176b87;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
