@@ -5,6 +5,8 @@ import Cabecalho from '../Components/Cabecalho'
 
 function Pacientes() {
   const [mostrarFormulario, setMostrarFormulario] = useState(false)
+  const [editando, setEditando] = useState(false)
+  const [nomeOriginal, setNomeOriginal] = useState('')
 
   const [nome, setNome] = useState('')
   const [idade, setIdade] = useState('')
@@ -18,8 +20,11 @@ function Pacientes() {
     buscarPacientes()
   }, [])
 
-  // Buscar pacientes no Supabase
+  // Buscar pacientes
   async function buscarPacientes() {
+    setCarregando(true)
+    setErro('')
+
     const { data, error } = await supabase
       .from('Pacientes')
       .select('*')
@@ -34,10 +39,39 @@ function Pacientes() {
     setCarregando(false)
   }
 
+  // Limpar formulário
+  function limparFormulario() {
+    setNome('')
+    setIdade('')
+    setTelefone('')
+    setNomeOriginal('')
+    setEditando(false)
+    setMostrarFormulario(false)
+  }
+
+  // Verificar login
+  async function verificarSessao() {
+    const { data, error } = await supabase.auth.getSession()
+
+    if (error) {
+      setErro(error.message)
+      return false
+    }
+
+    if (!data.session) {
+      setErro('Você precisa estar logado.')
+      return false
+    }
+
+    return true
+  }
+
   // Cadastrar paciente
   async function cadastrarPaciente(e) {
     e.preventDefault()
     setErro('')
+
+    if (!(await verificarSessao())) return
 
     const novoPaciente = {
       Nome: nome,
@@ -45,22 +79,81 @@ function Pacientes() {
       Telefone: telefone
     }
 
-    const { data, error } = await supabase
+    const { error } = await supabase
       .from('Pacientes')
       .insert([novoPaciente])
-      .select()
 
     if (error) {
       setErro(error.message)
       return
     }
 
-    setPacientes([data[0], ...pacientes])
+    limparFormulario()
+    buscarPacientes()
+  }
 
-    setNome('')
-    setIdade('')
-    setTelefone('')
-    setMostrarFormulario(false)
+  // Preparar edição
+  function editarPaciente(paciente) {
+    setNomeOriginal(paciente.Nome)
+    setNome(paciente.Nome)
+    setIdade(String(paciente.Idade))
+    setTelefone(paciente.Telefone)
+
+    setEditando(true)
+    setMostrarFormulario(true)
+    setErro('')
+  }
+
+  // Atualizar paciente
+  async function atualizarPaciente(e) {
+    e.preventDefault()
+    setErro('')
+
+    if (!(await verificarSessao())) return
+
+    const dadosAtualizados = {
+      Nome: nome,
+      Idade: Number(idade),
+      Telefone: telefone
+    }
+
+    const { error } = await supabase
+      .from('Pacientes')
+      .update(dadosAtualizados)
+      .eq('Nome', nomeOriginal)
+
+    if (error) {
+      setErro(error.message)
+      return
+    }
+
+    limparFormulario()
+    buscarPacientes()
+  }
+
+  // Excluir paciente
+  async function excluirPaciente(nomePaciente) {
+    const confirmar = window.confirm(
+      `Deseja realmente excluir o paciente ${nomePaciente}?`
+    )
+
+    if (!confirmar) return
+
+    setErro('')
+
+    if (!(await verificarSessao())) return
+
+    const { error } = await supabase
+      .from('Pacientes')
+      .delete()
+      .eq('Nome', nomePaciente)
+
+    if (error) {
+      setErro(error.message)
+      return
+    }
+
+    buscarPacientes()
   }
 
   return (
@@ -76,7 +169,15 @@ function Pacientes() {
 
           <button
             className="botao-adicionar"
-            onClick={() => setMostrarFormulario(!mostrarFormulario)}
+            onClick={() => {
+              if (mostrarFormulario) {
+                limparFormulario()
+              } else {
+                setEditando(false)
+                setErro('')
+                setMostrarFormulario(true)
+              }
+            }}
           >
             {mostrarFormulario
               ? 'Fechar formulário'
@@ -84,8 +185,16 @@ function Pacientes() {
           </button>
 
           {mostrarFormulario && (
-            <form onSubmit={cadastrarPaciente}>
-              <h2>Novo paciente</h2>
+            <form
+              onSubmit={
+                editando
+                  ? atualizarPaciente
+                  : cadastrarPaciente
+              }
+            >
+              <h2>
+                {editando ? 'Editar paciente' : 'Novo paciente'}
+              </h2>
 
               <input
                 type="text"
@@ -111,7 +220,15 @@ function Pacientes() {
                 required
               />
 
-              <button type="submit">Salvar paciente</button>
+              <button type="submit">
+                {editando ? 'Salvar alterações' : 'Salvar paciente'}
+              </button>
+
+              {editando && (
+                <button type="button" onClick={limparFormulario}>
+                  Cancelar edição
+                </button>
+              )}
             </form>
           )}
 
@@ -127,17 +244,32 @@ function Pacientes() {
                 <th>Nome</th>
                 <th>Idade</th>
                 <th>Telefone</th>
+                <th>Ações</th>
               </tr>
             </thead>
 
             <tbody>
               {pacientes.map((paciente) => (
-                <tr
-                  key={`${paciente.Nome}-${paciente.Telefone}-${paciente.created_at}`}
-                >
+                <tr key={paciente.Nome}>
                   <td>{paciente.Nome}</td>
                   <td>{paciente.Idade}</td>
                   <td>{paciente.Telefone}</td>
+
+                  <td>
+                    <button
+                      type="button"
+                      onClick={() => editarPaciente(paciente)}
+                    >
+                      Editar
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => excluirPaciente(paciente.Nome)}
+                    >
+                      Excluir
+                    </button>
+                  </td>
                 </tr>
               ))}
             </tbody>
